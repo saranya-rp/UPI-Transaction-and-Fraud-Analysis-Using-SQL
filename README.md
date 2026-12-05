@@ -1,18 +1,18 @@
-# ***# UPI Transaction Analysis Using SQL***
+# UPI Transaction Analysis Using SQL
 
 
 
 
 
-## \## 1.Project Overview:
+## 1.Project Overview:
 
 
 
-This project focuses on analysing UPI transactions using MySQL **to identify transaction patterns, user behaviour, merchant performance, and potential fraudulent activities.**
+This project focuses on analysing UPI transactions using MySQL to identify transaction patterns, user behaviour, merchant performance, and potential fraudulent activities.
 
 
 
-The project uses a relational database containing four tables: **transactions, users, merchants, and fraud\_labels.**
+The project uses a relational database containing four tables: transactions, users, merchants, and fraud\_labels.
 
 
 
@@ -24,7 +24,7 @@ SQL queries are used to solve real-world business questions and generate meaning
 
 
 
-## \## 2.Project Objectives:
+## 2.Project Objectives:
 
 
 
@@ -54,9 +54,7 @@ SQL queries are used to solve real-world business questions and generate meaning
 
 
 
-### 
-
-## \## 3. Dataset Description:
+## 3. Dataset Description:
 
 
 
@@ -64,35 +62,35 @@ The project uses a synthetic UPI transaction dataset designed for fraud detectio
 
 
 
-#### \### 3.1 Dataset Details
+### 3.1 Dataset Details
 
 
 
-\- \*\*Dataset Source:\*\* \[UPI Fraud Detection Dataset – GitHub](https://github.com/iamgokulchowdary/UPI-Fraud-Detection-System)
+Dataset Source:[UPI Fraud Detection Dataset – GitHub](https://github.com/iamgokulchowdary/UPI-Fraud-Detection-System)
 
 
 
-* **transactions: 20,000**
+* transactions: 20,000**
 
 
 
-* **Total users: 2,000**
+* Total users: 2,000
 
 
 
-* **Total merchants: 400**
+* Total merchants: 400
 
 
 
-* **Time period: January 2024 – December 2024**
+* Time period: January 2024 – December 2024
 
 
 
-* **Data format: CSV files**
+* Data format: CSV files
 
 
 
-##### \### 3.2 Dataset Files
+### 3.2 Dataset Files
 
 
 
@@ -100,19 +98,19 @@ The dataset consists of four CSV files:
 
 
 
-1\. **transactions\_clean.csv** – Contains transaction details, including amount, timestamp, payment app, transaction status, and fraud indicators.
+1 transactions\_clean.csv – Contains transaction details, including amount, timestamp, payment app, transaction status, and fraud indicators.
 
 
 
-2\. **users.csv** – Contains user information and behavioural attributes.
+2 users.csv – Contains user information and behavioural attributes.
 
 
 
-3\. **merchants.csv** – Contains merchant details and business attributes.
+3 merchants.csv – Contains merchant details and business attributes.
 
 
 
-4\. **fraud\_labels.csv** – Contains fraud labels and related transaction risk indicators.
+4 fraud\_labels.csv – Contains fraud labels and related transaction risk indicators.
 
 
 
@@ -124,15 +122,15 @@ The CSV files were imported into MySQL to create a relational database for analy
 
 
 
-## \## 4.Database Schema:
+## 4.Database Schema:
 
 
 
-The project database, **upi\_payments**, contains four related tables designed to analyse UPI transactions, user behaviour, merchant performance, and potential fraudulent activities.
+The project database, upi\_payments, contains four related tables designed to analyse UPI transactions, user behaviour, merchant performance, and potential fraudulent activities.
 
 
 
-##### \### 4.1 Transactions
+### 4.1 Transactions
 
 
 
@@ -141,11 +139,11 @@ Stores individual UPI transaction records, including:
 
 
 * Transaction ID, user ID and receiver details.
-* 
+  
 * Transaction amount, date and timestamp.
-* 
+  
 * Payment app, device type and transaction type.
-* 
+  
 * Transaction status (Success, Failed or Pending).
 
 
@@ -154,7 +152,7 @@ Behavioural and risk-related attributes such as transaction velocity, amount dev
 
 
 
-##### \### 4.2 Users
+### 4.2 Users
 
 
 
@@ -186,7 +184,7 @@ Contains user-level information, including:
 
 
 
-##### \### 4.3 Merchants
+### 4.3 Merchants
 
 
 
@@ -195,16 +193,15 @@ Contains merchant-level information, including:
 
 
 * Merchant name and category.
-* 
+  
 * Merchant size and city.
-* 
+  
 * City tier and average daily transactions.
-* 
+  
 * Registration status and merchant rating.
 
 
-
-##### \### 4.4 Fraud Labels
+### 4.4 Fraud Labels
 
 
 
@@ -234,25 +231,23 @@ Contains transaction-level fraud labelling and risk indicators, including:
 
 
 
-##### \### 4.5 Table Relationships
+### 4.5 Table Relationships
 
 
 
-1. **transactions.user\_id → users.user\_id**
+1. transactions.user\_id → users.user\_id
 
-2. **fraud\_labels.transaction\_id → transactions.transaction\_id**
+2. fraud\_labels.transaction\_id → transactions.transaction\_id
 
-3. **fraud\_labels.user\_id → users.user\_id**
-
-
-
-**Merchant records are linked during analysis using transactions.receiver\_id = merchants.merchant\_id when receiver\_type = Merchant. This is a logical join, not an enforced foreign-key relationship.**
+3. fraud\_labels.user\_id → users.user\_id
 
 
 
-##### 
+Merchant records are linked during analysis using transactions.receiver\_id = merchants.merchant\_id when receiver\_type = Merchant. This is a logical join, not an enforced foreign-key relationship.
 
-##### \### 4.6 Entity Relationship Diagram (ERD)
+ 
+
+ ### 4.6 Entity Relationship Diagram (ERD)
 
 
 
@@ -260,87 +255,87 @@ The ER diagram shows the four database tables and their declared relationships.
 
 
 
-**Diagram: Documentation/UPI\_Tables\_ER\_Diagram.png**
+Diagram: Documentation/UPI\_Tables\_ER\_Diagram.png
 
 
 
-**Editable model: Documentation/UPI\_Tables\_ER\_Diagram.mwb**
-
-
-
-
-
-## \## 5. SQL Skills \& Concepts Used:
-
-
-
-The project was **developed using MySQL 8.0.46**, applying SQL techniques to analyse transaction data and answer business questions.
-
-
-
-##### \### 5.1 SQL Concepts
-
-
-
-* **Filtering and Sorting:** WHERE, ORDER BY, LIMIT
-
-
-
-* **Aggregation:** COUNT(), SUM(), AVG(), MIN(), MAX()
-
-
-
-* **Grouping:** GROUP BY and HAVING
-
-
-
-* **Conditional Logic:** CASE WHEN
-
-
-
-* **Joins:** INNER JOIN and LEFT JOIN
-
-
-
-* **Subqueries:** Nested queries for business analysis
-
-
-
-* **Common Table Expressions:** CTEs using WITH
-
-
-
-* **Window Functions:** DENSE\_RANK() and NTILE()
-
-
-
-* **Data Formatting:** ROUND(), CONCAT() and CONCAT\_WS()
-
-
-
-* **Analytical Calculations:** Percentage calculations, transaction rankings and aggregate comparisons.
-
-
-
-**These techniques were applied across transaction, fraud, merchant and user behaviour analysis.**
+Editable model: Documentation/UPI\_Tables\_ER\_Diagram.mwb
 
 
 
 
 
-## \## 6. SQL Analysis Modules:
+## 5. SQL Skills \& Concepts Used:
 
 
 
-The project is organised into **four SQL analysis modules**, each focusing on a different business area.
+The project was developed using MySQL 8.0.46, applying SQL techniques to analyse transaction data and answer business questions.
 
 
 
-##### &#x20;### 6.1 Transaction Analysis
+### 5.1 SQL Concepts
 
 
 
-**File: transaction\_analysis.sql**
+* Filtering and Sorting: WHERE, ORDER BY, LIMIT
+
+
+
+* Aggregation: COUNT(), SUM(), AVG(), MIN(), MAX()
+
+
+
+* Grouping: GROUP BY and HAVING
+
+
+
+* Conditional Logic: CASE WHEN
+
+
+
+* Joins: INNER JOIN and LEFT JOIN
+
+
+
+* Subqueries: Nested queries for business analysis
+
+
+
+* Common Table Expressions: CTEs using WITH
+
+
+
+* Window Functions: DENSE\_RANK() and NTILE()
+
+
+
+* Data Formatting: ROUND(), CONCAT() and CONCAT\_WS()
+
+
+
+* Analytical Calculations: Percentage calculations, transaction rankings and aggregate comparisons.
+
+
+
+These techniques were applied across transaction, fraud, merchant and user behaviour analysis.
+
+
+
+
+
+## 6. SQL Analysis Modules:
+
+
+
+The project is organised into four SQL analysis modules, each focusing on a different business area.
+
+
+
+ ### 6.1 Transaction Analysis
+
+
+
+File: transaction\_analysis.sql
 
 
 
@@ -364,11 +359,11 @@ Analyses overall transaction performance, including:
 
 
 
-##### \### 6.2 Fraud Analysis
+### 6.2 Fraud Analysis
 
 
 
-**File: fraud\_analysis.sql**
+File: fraud\_analysis.sql
 
 
 
@@ -392,11 +387,11 @@ Examines fraud patterns and transaction risk indicators, including:
 
 
 
-##### \### 6.3 Merchant Analysis
+### 6.3 Merchant Analysis
 
 
 
-**File: merchant\_analysis.sql**
+File: merchant\_analysis.sql
 
 
 
@@ -420,11 +415,11 @@ Evaluates merchant performance, including:
 
 
 
-##### \### 6.4 User Analysis
+### 6.4 User Analysis
 
 
 
-**File: user\_analysis.sql**
+File: user\_analysis.sql
 
 
 
@@ -448,113 +443,109 @@ Studies user transaction behaviour, including:
 
 
 
-## 
-
-## \## 7. Key Business Insights:
+## 7. Key Business Insights:
 
 
 
-##### \### 7.1 Transaction Analysis
+### 7.1 Transaction Analysis
 
 
 
-* **Overall Performance:**The dataset contains 20,000 transactions with a total transaction value of ₹1.75 crore. The transaction success rate is 88.14%, while the remaining transactions are 
-
-&#x20;   failed or pending.
+* Overall Performance:The dataset contains 20,000 transactions with a total transaction value of ₹1.75 crore. The transaction success rate is 88.14%, while the remaining transactions are  failed or pending.
 
 
 
-* **Transaction Preferences:** P2M (Person-to-Merchant) payments recorded the highest transaction volume with 7,014 transactions, indicating strong merchant-payment activity in the dataset.
+* Transaction Preferences: P2M (Person-to-Merchant) payments recorded the highest transaction volume with 7,014 transactions, indicating strong merchant-payment activity in the dataset.
 
 
 
-* **Payment App Usage:** GPay accounted for the largest share of transactions (32.19%), followed by PhonePe (29.32%). Together, these two applications contributed 61.51% of the total transaction volume.
+* Payment App Usage: GPay accounted for the largest share of transactions (32.19%), followed by PhonePe (29.32%). Together, these two applications contributed 61.51% of the total transaction volume.
 
 
 
-* **Transaction Timing:** Weekdays accounted for 71.86% of transaction activity, with 2 PM emerging as the busiest hour. This highlights the concentration of payment activity during regular
+* Transaction Timing: Weekdays accounted for 71.86% of transaction activity, with 2 PM emerging as the busiest hour. This highlights the concentration of payment activity during regular
 
 &#x20;  working hours.
 
 
 
-* **Monthly Trends:** December recorded the highest monthly transaction value of ₹16.04 lakh, while January had the highest transaction count with 1,761 transactions.
+* Monthly Trends: December recorded the highest monthly transaction value of ₹16.04 lakh, while January had the highest transaction count with 1,761 transactions.
 
 
 
-##### \### 7.2 Fraud Analysis
+### 7.2 Fraud Analysis
 
 
 
-* **Overall Fraud Pattern:** Out of 20,000 transactions, 763 were labelled as fraudulent, resulting in an overall fraud rate of 3.82%.
+* Overall Fraud Pattern: Out of 20,000 transactions, 763 were labelled as fraudulent, resulting in an overall fraud rate of 3.82%.
 
 
 
-* **New Device Risk:** Transactions from new devices recorded a fraud rate of 12.35%, compared with 3.22% for previously used devices. This indicates a considerably higher fraud association with new-device transactions.
+* New Device Risk: Transactions from new devices recorded a fraud rate of 12.35%, compared with 3.22% for previously used devices. This indicates a considerably higher fraud association with new-device transactions.
 
 
 
-* **Location Mismatch:** Transactions with IP location mismatches had a fraud rate of 9.75%, compared with 3.58% for transactions without mismatches.
+* Location Mismatch: Transactions with IP location mismatches had a fraud rate of 9.75%, compared with 3.58% for transactions without mismatches.
 
 
 
-* **Failed Attempt Pattern:** Transactions associated with three or more failed attempts recorded a fraud rate of 6.56%, the highest among the failed-attempt groups.
+* Failed Attempt Pattern: Transactions associated with three or more failed attempts recorded a fraud rate of 6.56%, the highest among the failed-attempt groups.
 
 
 
-* **Amount Deviation:** Transactions in the highest amount-deviation quartile (Q4) recorded a fraud rate of 4.89%, compared with 3.16% in the lowest quartile (Q1).
+* Amount Deviation: Transactions in the highest amount-deviation quartile (Q4) recorded a fraud rate of 4.89%, compared with 3.16% in the lowest quartile (Q1).
 
 
 
-* **Combined Risk Indicators:** Among 643 transactions containing three or more suspicious characteristics, 73 were labelled as fraudulent. This demonstrates the analytical value of examining multiple risk indicators together.
+* Combined Risk Indicators: Among 643 transactions containing three or more suspicious characteristics, 73 were labelled as fraudulent. This demonstrates the analytical value of examining multiple risk indicators together.
 
 
 
-##### \### 7.3 Merchant Analysis
+### 7.3 Merchant Analysis
 
 
 
-* **Category Performance:** Food \& Dining generated the highest transaction value at ₹21.56 lakh, followed by Grocery at ₹18.68 lakh, highlighting their contribution to merchant payment activity.
+* Category Performance: Food \& Dining generated the highest transaction value at ₹21.56 lakh, followed by Grocery at ₹18.68 lakh, highlighting their contribution to merchant payment activity.
 
 
 
-* **Average Transaction Value:** Entertainment recorded the highest average transaction value of ₹958.82, indicating a higher average payment amount compared with the other merchant categories.
+* Average Transaction Value: Entertainment recorded the highest average transaction value of ₹958.82, indicating a higher average payment amount compared with the other merchant categories.
 
 
 
-* **Category Transaction Volume:** Fuel recorded the lowest transaction volume, with 156 transactions across five merchants.
+* Category Transaction Volume: Fuel recorded the lowest transaction volume, with 156 transactions across five merchants.
 
 
 
-* **Merchant Revenue Contribution:** Merchant\_72 generated the highest transaction value of ₹63,685.58 among the analysed merchants.
+* Merchant Revenue Contribution: Merchant\_72 generated the highest transaction value of ₹63,685.58 among the analysed merchants.
 
 
 
-* **Merchant Activity:** Merchant\_383 recorded the highest transaction count, with 53 transactions, showing that transaction volume and total transaction value can identify different top-performing merchants.
+* Merchant Activity: Merchant\_383 recorded the highest transaction count, with 53 transactions, showing that transaction volume and total transaction value can identify different top-performing merchants.
 
 
 
-##### \### 7.4 User Analysis
+### 7.4 User Analysis
 
 
 
-* **User Activity:** All 2,000 registered users made at least one transaction during the dataset period, indicating activity across the entire registered user base.
+* User Activity: All 2,000 registered users made at least one transaction during the dataset period, indicating activity across the entire registered user base.
 
 
 
-* **Transaction Frequency:** USR01262 recorded the highest transaction count among the displayed users, with 22 transactions.
+* Transaction Frequency: USR01262 recorded the highest transaction count among the displayed users, with 22 transactions.
 
 
 
-* **User Transaction Value:** USR01289 recorded the highest total transaction value among the displayed users, amounting to ₹32,554.62.
+* User Transaction Value: USR01289 recorded the highest total transaction value among the displayed users, amounting to ₹32,554.62.
 
 
 
-* **Transaction Failure Behaviour:** The displayed user-level results include failure rates reaching 45.45%. Such patterns can help identify users whose transaction failures may require further investigation.
+* Transaction Failure Behaviour: The displayed user-level results include failure rates reaching 45.45%. Such patterns can help identify users whose transaction failures may require further investigation.
 
 
 
-**Note**: This project uses a synthetic UPI transaction dataset for educational and analytical purposes. All insights, transaction patterns, and fraud indicators are derived from the available 
+Note: This project uses a synthetic UPI transaction dataset for educational and analytical purposes. All insights, transaction patterns, and fraud indicators are derived from the available 
 
 
 
@@ -566,12 +557,7 @@ analysis, merchant performance evaluation, and the identification of potential r
 
 
 
-## 
-
-## \## 8. Project Folder Structure:
-
-
-
+## 8. Project Folder Structure:
 
 
 UPI\_SQL\_PROJECT/
@@ -618,7 +604,7 @@ UPI\_SQL\_PROJECT/
 
 
 
-## \## 9. What I Learned:
+## 9. What I Learned:
 
 
 
@@ -626,35 +612,35 @@ Through this project, I gained practical experience in:
 
 
 
-* &#x20;Writing SQL queries to solve business-related analytical questions.
+* Writing SQL queries to solve business-related analytical questions.
 
 
 
-* &#x20;Retrieving and analysing data from multiple relational tables using JOINs.
+* Retrieving and analysing data from multiple relational tables using JOINs.
 
 
 
-* &#x20;Applying aggregate functions, GROUP BY, HAVING, and ORDER BY for data summarisation.
+* Applying aggregate functions, GROUP BY, HAVING, and ORDER BY for data summarisation.
 
 
 
-* &#x20;Using subqueries and conditional logic to perform detailed analysis.
+* Using subqueries and conditional logic to perform detailed analysis.
 
 
 
-* &#x20;Analysing transaction trends, user behaviour, and merchant performance.
+* Analysing transaction trends, user behaviour, and merchant performance.
 
 
 
-* &#x20;Identifying potential fraud patterns through transaction-level risk indicators.
+* Identifying potential fraud patterns through transaction-level risk indicators.
 
 
 
-* &#x20;Converting SQL query results into meaningful business insights.
+* Converting SQL query results into meaningful business insights.
 
 
 
-* &#x20;Understanding how relational databases support data-driven decision-making.
+* ;Understanding how relational databases support data-driven decision-making.
 
 
 
@@ -662,7 +648,7 @@ Through this project, I gained practical experience in:
 
 
 
-## \## 10. Future Scope:
+## 10. Future Scope:
 
 
 
@@ -670,27 +656,27 @@ This project can be extended with additional analytical capabilities:
 
 
 
-* **Dashboard Development:** Build an interactive Power BI dashboard to visualise transaction trends, merchant performance, and fraud patterns.
+* Dashboard Development: Build an interactive Power BI dashboard to visualise transaction trends, merchant performance, and fraud patterns.
 
 
 
-* **Advanced Fraud Detection:** Apply machine learning techniques to identify potentially fraudulent transactions.
+* Advanced Fraud Detection: Apply machine learning techniques to identify potentially fraudulent transactions.
 
 
 
-* **Real-Time Transaction Monitoring:** Extend the analysis to monitor transaction activity and flag unusual patterns in near real time.
+* Real-Time Transaction Monitoring: Extend the analysis to monitor transaction activity and flag unusual patterns in near real time.
 
 
 
-* **Advanced User Analytics:** Explore customer segmentation, spending behaviour, and transaction patterns.
+* Advanced User Analytics: Explore customer segmentation, spending behaviour, and transaction patterns.
 
 
 
-* **Performance Optimisation:** Improve query performance using indexing and query optimisation techniques.
+* Performance Optimisation: Improve query performance using indexing and query optimisation techniques.
 
 
 
-* **Larger Dataset Analysis:** Extend the project using larger and more diverse transaction datasets to explore additional business patterns.
+* Larger Dataset Analysis: Extend the project using larger and more diverse transaction datasets to explore additional business patterns.
 
 
 
@@ -698,7 +684,7 @@ This project can be extended with additional analytical capabilities:
 
 
 
-## \## 11. Conclusion:
+## 11. Conclusion:
 
 
 
